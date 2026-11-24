@@ -63,8 +63,10 @@ $description = Description::createFromArray([
 
 //-----------------------------------------------------------------------------
 
-$search  = $probe->newSearch();
-$results = $search->find($description);
+if ((string) $description) {
+    $search  = $probe->newSearch();
+    $results = $search->find($description);
+}
 
 //-----------------------------------------------------------------------------
 
@@ -81,7 +83,7 @@ require 'head.html';
     <input type="submit" value="Search" />
 </form>
 <?php
-if (empty($title) || empty($artist)) {
+if (!(string) $description) {
 ?>
 <ul>
     <li><a href="?title=Stolen waters&artist=Cain's Offering">Stolen waters - Cain's Offering</a></li>
