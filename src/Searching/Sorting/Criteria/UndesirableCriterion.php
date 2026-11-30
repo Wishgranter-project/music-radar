@@ -15,6 +15,13 @@ use WishgranterProject\MusicProbe\Helper\Text;
 class UndesirableCriterion extends BaseCriterion implements CriterionInterface
 {
     /**
+     * @var array
+     *   Keeps track of descriptions we already checked, so we may avoid
+     *   repeating ourselves.
+     */
+    protected array $descriptionChecked = [];
+
+    /**
      * Constructor.
      *
      * @param int $weight
@@ -50,18 +57,26 @@ class UndesirableCriterion extends BaseCriterion implements CriterionInterface
             return 0;
         }
 
-        // If the term actually makes part of of the description, counting it would be counterproductive.
+        // If the term actually makes part of of the description, counting it
+        // would be counterproductive.
         if ($this->isTermInDescription($this->term, $basedOnDescription)) {
             return 0;
         }
 
-        $score = Text::substrIntersect($forResource->getTitle(), $this->term);
+        $fields = array_filter([
+            $forResource->getTitle(),
+            $forResource->getDescription(),
+        ]);
 
-        if (!$score && $forResource->getDescription()) {
-            $score = Text::substrIntersect($forResource->getDescription(), $this->term);
+        foreach ($fields as $field) {
+            if (!$this->containsText($field, $this->term)) {
+                continue;
+            }
+
+            return 1;
         }
 
-        return $score;
+        return 0;
     }
 
     /**
@@ -77,30 +92,24 @@ class UndesirableCriterion extends BaseCriterion implements CriterionInterface
      */
     protected function isTermInDescription(string $term, DescriptionInterface $description): bool
     {
-        if ($description->getTitle() && Text::substrIntersect($description->getTitle(), $term)) {
-            return true;
+        $key = (string) $description;
+
+        if (array_key_exists($key, $this->descriptionChecked)) {
+            return $this->descriptionChecked[$key];
         }
 
-        if ($description->getArtist() && Text::substrIntersect($description->getArtist(), $term)) {
-            return true;
+        $fields = array_filter(array_values(
+            $description->toArray()
+        ));
+
+        foreach ($fields as $field) {
+            if (!$this->containsText($field, $term)) {
+                continue;
+            }
+
+            return $this->descriptionChecked[$key] = true;
         }
 
-        if ($description->getFeaturing() && Text::substrIntersect($description->getFeaturing(), $term)) {
-            return true;
-        }
-
-        if ($description->getCover() && Text::substrIntersect($description->getCover(), $term)) {
-            return true;
-        }
-
-        if ($description->getSoundtrack() && Text::substrIntersect($description->getSoundtrack(), $term)) {
-            return true;
-        }
-
-        if ($description->getGenre() && Text::substrIntersect($description->getGenre(), $term)) {
-            return true;
-        }
-
-        return false;
+        return $this->descriptionChecked[$key] = false;
     }
 }

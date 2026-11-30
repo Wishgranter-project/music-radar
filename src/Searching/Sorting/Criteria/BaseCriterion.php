@@ -63,7 +63,7 @@ abstract class BaseCriterion implements CriterionInterface
      *
      * @todo Move this to WishgranterProject\MusicProbe\Helper\Text.
      *
-     * @param string $haystack
+     * @param string|string[] $haystacks
      *   The string to search in.
      * @param string|string[] $needles
      *   The substring(s) to search for.
@@ -71,15 +71,18 @@ abstract class BaseCriterion implements CriterionInterface
      * @return bool
      *   True if $haystack contains one or more $needles.
      */
-    protected function containsText(string $haystack, $needles): bool
+    protected function containsText($haystacks, $needles): bool
     {
-        $needles = (array) $needles;
+        $haystacks = (array) $haystacks;
+        $needles   = (array) $needles;
 
-        foreach ($needles as $needle) {
-            $pattern = '/(?<![\p{L}\p{N}_])' . preg_quote($needle, '~') . '(?![\p{L}\p{N}_])/iu';
+        foreach ($haystacks as $haystack) {
+            foreach ($needles as $needle) {
+                $pattern = '/(?<![\p{L}\p{N}_])' . preg_quote($needle, '~') . '(?![\p{L}\p{N}_])/iu';
 
-            if (preg_match($pattern, $haystack) === 1) {
-                return true;
+                if (preg_match($pattern, $haystack) === 1) {
+                    return true;
+                }
             }
         }
 

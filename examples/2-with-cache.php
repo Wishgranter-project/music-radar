@@ -40,8 +40,8 @@ $youTube    = new YouTubeProbe($youtubeApi);
 $localFiles = new LocalFilesProbe(rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/local_files/', 'https://' . $_SERVER['HTTP_HOST'] . '/local_files/');
 
 $probe     = new Radar();
-$probe->addProbe($localFiles, 2);
-$probe->addProbe($youTube, 1);
+$probe->addProbe($youTube, 10);
+$probe->addProbe($localFiles, 20);
 
 //-----------------------------------------------------------------------------
 
@@ -63,8 +63,10 @@ $description = Description::createFromArray([
 
 //-----------------------------------------------------------------------------
 
-$search  = $probe->newSearch();
-$results = $search->find($description);
+if ((string) $description) {
+    $search  = $probe->newSearch();
+    $results = $search->find($description);
+}
 
 //-----------------------------------------------------------------------------
 
@@ -81,7 +83,7 @@ require 'head.html';
     <input type="submit" value="Search" />
 </form>
 <?php
-if (empty($title) || empty($artist)) {
+if (!(string) $description) {
 ?>
 <ul>
     <li><a href="?title=Stolen waters&artist=Cain's Offering">Stolen waters - Cain's Offering</a></li>
@@ -153,8 +155,6 @@ foreach ($results as $result) {
 
             $table .= $img;
         }
-
-        $table .= '<br>' . $resource->getSourceId();
 
     $table .=
         '</td>
