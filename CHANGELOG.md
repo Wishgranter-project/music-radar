@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - `UndesirableCriterion` now respect word boundaries. Also, now it only 
   processes the same description once.
+- `Radar::sortProbes()` now orders probes in ascending order as it was supposed
+  to.
 
 <br><br><br>
 
