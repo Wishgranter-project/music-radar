@@ -156,8 +156,6 @@ foreach ($results as $result) {
             $table .= $img;
         }
 
-        $table .= '<br>' . $resource->getSourceId();
-
     $table .=
         '</td>
         <td>' .

@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   processes the same description once.
 - `Radar::sortProbes()` now orders probes in ascending order as it was supposed
   to.
+- `LiveEventDateCriterion` no longer mistakes copyright, release, upload or
+  album dates, for live event dates. Date patterns now require a complete date 
+  and respect word boundaries.
 
 <br><br><br>
 
