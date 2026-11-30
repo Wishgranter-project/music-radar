@@ -5,13 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.1] - 2026-11-30
 
 ### Fixed
 - `UndesirableCriterion` now respect word boundaries. Also, now it only 
   processes the same description once.
-- `Radar::sortProbes()` now orders probes in ascending order as it was supposed
-  to.
+- `Radar::sortProbes()` now orders probes in descending order as it was 
+  supposed to.
 - `LiveEventDateCriterion` no longer mistakes copyright, release, upload or
   album dates, for live event dates. Date patterns now require a complete date 
   and respect word boundaries.
