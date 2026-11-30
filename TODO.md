@@ -15,11 +15,16 @@
   Add `require-dev: phpunit/phpunit`, `autoload-dev`, `phpunit.xml.dist` and a
   `scripts.test` entry.
 - [ ] **Write down unit tests.**
-- [ ] **`UndesirableCriterion`**
-  - [ ] `::isTermInDescription()` is invoked for every Resource.
+- [X] **`UndesirableCriterion`**
+  - [X] `::isTermInDescription()` is invoked for every Resource.
     And it does not even depend on the resource. Maybe move the logic to 
     `Search`, filter the terms out before the search.
-  - [ ] Need to account for word boundaries.
+  - [X] Need to account for word boundaries.
 - [ ] Fix documentation: `Radar::sortProbes()` sorts priorities ascending (
   lower values deployed first), while `README.md` and the docblocks say higher 
   priority is deployed first.
+- [ ] Penalize more keywords:
+    - "Album Trailer"
+    - "Album Review"
+    - "instrumental"
+    - "remixes"
